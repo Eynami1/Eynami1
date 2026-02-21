@@ -2,25 +2,21 @@
 
 import { useState } from 'react';
 
-const COOL_COLORS = [
-  '#38bdf8',
-  '#22d3ee',
-  '#2dd4bf',
-  '#34d399',
-  '#60a5fa',
-  '#818cf8',
-  '#a78bfa',
-  '#c084fc',
-  '#f472b6'
-];
+function randomCoolColor(exclude) {
+  let nextColor = exclude;
 
-function pickNextColor(currentColor) {
-  const choices = COOL_COLORS.filter((color) => color !== currentColor);
-  return choices[Math.floor(Math.random() * choices.length)];
+  while (nextColor === exclude) {
+    const hue = 160 + Math.floor(Math.random() * 160);
+    const saturation = 70 + Math.floor(Math.random() * 25);
+    const lightness = 50 + Math.floor(Math.random() * 15);
+    nextColor = `hsl(${hue} ${saturation}% ${lightness}%)`;
+  }
+
+  return nextColor;
 }
 
 export default function HomePage() {
-  const [color, setColor] = useState(COOL_COLORS[0]);
+  const [color, setColor] = useState('hsl(210 90% 60%)');
 
   return (
     <main className="container">
@@ -28,12 +24,13 @@ export default function HomePage() {
         type="button"
         className="hello"
         style={{ color }}
-        onClick={() => setColor((currentColor) => pickNextColor(currentColor))}
+        onClick={() => setColor((currentColor) => randomCoolColor(currentColor))}
         aria-label="Change hello world text color"
       >
         Hello World
       </button>
       <p>Click the text to switch to a random cool color.</p>
+      <code className="color-code">{color}</code>
     </main>
   );
 }

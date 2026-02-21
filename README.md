@@ -15,3 +15,4 @@ Then open `http://localhost:3000`.
 
 - Renders a large **Hello World** label.
 - Clicking the label changes it to a random cool color.
+- Shows the current color value under the label.
